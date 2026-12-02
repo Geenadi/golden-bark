@@ -1,9 +1,12 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "echo 'API only: the website is hosted on cPanel'",
+  "outputDirectory": "vercel-static",
   "functions": {
     "api/chat.js": {
       "includeFiles": "rag/index.json",
       "maxDuration": 30
     }
-  },
-  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }]
+  }
 }

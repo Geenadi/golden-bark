@@ -62,11 +62,16 @@ ChatBot.jsx ◄── streamed NDJSON (sources + text) ◄── Gemini Flash-Li
    ```
    Add `-- --answers` to also print the generated answers.
 
-### Deploying to Vercel
+### Deploying
 
-1. Import the GitHub repository in Vercel. It detects Vite automatically.
-2. In **Project → Settings → Environment Variables**, add `GEMINI_API_KEY`.
-3. Commit `rag/index.json` so the function can read it. `vercel.json` bundles it with the function.
+The website and the bot are hosted separately:
+
+- **Website:** static files on cPanel (Apache). `npm run build` and upload `dist/`. `public/.htaccess` makes page addresses like `/about` work on refresh.
+- **Bot API:** only `api/chat.js` runs on Vercel. `vercel.json` skips the website build and bundles `rag/index.json` with the function.
+
+1. Import the GitHub repository in Vercel and deploy.
+2. In **Project → Settings → Environment Variables**, add `GEMINI_API_KEY` and `ALLOWED_ORIGINS` (the website's addresses, comma-separated). Only those sites can call the API.
+3. Put `VITE_CHAT_API_URL=https://<project>.vercel.app/api/chat` in `.env.production`, then build the website for cPanel.
 
 ### Updating what the bot knows
 
