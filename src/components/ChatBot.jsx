@@ -4,6 +4,9 @@ import { X, Send, BadgeCheck, ArrowRight, Mail, MessageCircle } from 'lucide-rea
 import BarkleyIcon from './BarkleyIcon';
 import './ChatBot.css';
 
+// Where Barkley's API lives. The site is hosted on cPanel, the API on Vercel,
+// so production builds set VITE_CHAT_API_URL (see .env.example). Local dev uses /api/chat.
+const CHAT_API_URL = import.meta.env.VITE_CHAT_API_URL || '/api/chat';
 const EMAIL = 'info@goldenbarkcinnamon.com';
 const WHATSAPP_URL = 'https://wa.me/94706935553';
 const PAGE_NAMES = {
@@ -137,7 +140,7 @@ export default function ChatBot() {
     setMessages((prev) => [...prev, { role: 'user', text }, { role: 'assistant', text: '', sources: [] }]);
 
     try {
-      const response = await fetch('/api/chat', {
+      const response = await fetch(CHAT_API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

@@ -1,0 +1,11 @@
+# Apache (cPanel) settings for the Golden Bark React site.
+# Send every page address (/about, /products, /contact …) to index.html so
+# opening or refreshing a page doesn't show a 404. Real files are served as-is.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>

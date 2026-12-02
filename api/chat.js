@@ -34,8 +34,38 @@ function rateLimited(ip) {
   return recent.length > RATE_LIMIT.max;
 }
 
-const json = (status, body) =>
-  new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
+// The website (on cPanel) and this API (on Vercel) live on different domains, so the browser
+// needs CORS headers. ALLOWED_ORIGINS lists the site's addresses, comma-separated, e.g.
+// "https://goldenbarkcinnamon.com,https://www.goldenbarkcinnamon.com". Empty = allow any (local dev).
+function allowedOrigins() {
+  return (process.env.ALLOWED_ORIGINS || '')
+    .split(',')
+    .map((o) => o.trim().replace(/\/$/, ''))
+    .filter(Boolean);
+}
+
+function corsHeaders(request) {
+  const origin = request.headers.get('origin');
+  const allowed = allowedOrigins();
+  if (!origin || (allowed.length && !allowed.includes(origin))) return {};
+  return {
+    'Access-Control-Allow-Origin': origin,
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type',
+    'Access-Control-Max-Age': '86400',
+    Vary: 'Origin',
+  };
+}
+
+// Blocks browsers on other websites from using the bot (and your Gemini quota).
+function originBlocked(request) {
+  const origin = request.headers.get('origin');
+  const allowed = allowedOrigins();
+  return Boolean(origin && allowed.length && !allowed.includes(origin));
+}
+
+const json = (status, body, headers = {}) =>
+  new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', ...headers } });
 
 // Accepts [{ role: 'user' | 'assistant', text: string }, ...] ending with a user message.
 function parseMessages(body) {
@@ -64,22 +94,31 @@ function describeLocalTime(localTime) {
   return `Visitor's local time: ${hhmm} (${period}).\n`;
 }
 
+// Browser "preflight" check before the cross-domain POST.
+export function OPTIONS(request) {
+  if (originBlocked(request)) return new Response(null, { status: 403 });
+  return new Response(null, { status: 204, headers: corsHeaders(request) });
+}
+
 export async function POST(request) {
+  const cors = corsHeaders(request);
+  if (originBlocked(request)) return json(403, { error: 'Not allowed.' });
+
   const ip = request.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'local';
   if (rateLimited(ip)) {
-    return json(429, { error: 'Too many messages. Please wait a few minutes, or contact us on WhatsApp.' });
+    return json(429, { error: 'Too many messages. Please wait a few minutes, or contact us on WhatsApp.' }, cors);
   }
 
   let body;
   try {
     body = await request.json();
   } catch {
-    return json(400, { error: 'Invalid JSON body.' });
+    return json(400, { error: 'Invalid JSON body.' }, cors);
   }
   const messages = parseMessages(body);
   const timeNote = describeLocalTime(body?.localTime);
   if (!messages) {
-    return json(400, { error: `Send a non-empty question of at most ${MAX_MESSAGE_CHARS} characters.` });
+    return json(400, { error: `Send a non-empty question of at most ${MAX_MESSAGE_CHARS} characters.` }, cors);
   }
 
   let chunks;
@@ -91,7 +130,7 @@ export async function POST(request) {
     chunks = await retrieve(index, userTurns.join('\n'));
   } catch (err) {
     console.error('[chat] retrieval failed:', err);
-    return json(502, { error: 'The assistant is unavailable right now. Please contact us on WhatsApp or email.' });
+    return json(502, { error: 'The assistant is unavailable right now. Please contact us on WhatsApp or email.' }, cors);
   }
 
   // Earlier turns go in as plain history; the context is attached only to the latest question.
@@ -142,6 +181,6 @@ export async function POST(request) {
   });
 
   return new Response(stream, {
-    headers: { 'Content-Type': 'application/x-ndjson; charset=utf-8', 'Cache-Control': 'no-store' },
+    headers: { 'Content-Type': 'application/x-ndjson; charset=utf-8', 'Cache-Control': 'no-store', ...cors },
   });
 }
