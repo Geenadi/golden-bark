@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, NavLink, Link, useLocation } fr
 import { Menu, X, Phone, Mail, MapPin, Globe, Share2, MessageCircle, Users, ChevronRight, ChevronDown, MessageSquare } from 'lucide-react';
 import './index.css';
 import Preloader from './components/Preloader';
+import ChatBot from './components/ChatBot';
 
 // Pages
 import Home from './pages/Home';
@@ -300,6 +301,8 @@ export default function App() {
         <Route path="/products" element={<Layout><Products /></Layout>} />
         <Route path="/contact" element={<Layout><Contact /></Layout>} />
       </Routes>
+      {/* Outside <Routes> so the conversation survives page navigation */}
+      <ChatBot />
     </Router>
   );
 }

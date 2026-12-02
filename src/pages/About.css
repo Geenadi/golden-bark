@@ -8,9 +8,9 @@
 .about-eyebrow{display:flex;align-items:center;gap:8px;color:#b67b42;font-size:10px;font-weight:700;letter-spacing:2.3px;text-transform:uppercase;margin-bottom:18px}
 .about-eyebrow--dark{color:#895124}
 .about-hero__number{font:400 .82rem var(--font-display);letter-spacing:.19em;color:#875126;margin-bottom:17px}
-.about-hero h1,.about-intro h2,.about-mv h2,.about-directors h2,.about-place h2,.about-values h2,.about-craft h2,.about-closing h2{font-family:var(--font-display);font-weight:400;line-height:.98;letter-spacing:-.045em}
+.about-hero h1,.about-intro h2,.about-mv h2,.about-place h2,.about-values h2,.about-craft h2,.about-closing h2{font-family:var(--font-display);font-weight:400;line-height:.98;letter-spacing:-.045em}
 .about-hero h1{font-size:clamp(3.4rem,5.8vw,6rem);color:#2a180d}
-.about-hero h1 em,.about-intro h2 em,.about-mv h2 em,.about-directors h2 em,.about-place h2 em,.about-values h2 em,.about-craft h2 em,.about-closing h2 em{color:#ae6f35;font-weight:300}
+.about-hero h1 em,.about-intro h2 em,.about-mv h2 em,.about-place h2 em,.about-values h2 em,.about-craft h2 em,.about-closing h2 em{color:#ae6f35;font-weight:300}
 .about-hero h1+p{color:#684526;font:1.1rem/1.8 var(--font-elegant);margin:27px 0 30px}
 .about-hero__actions{display:flex;gap:14px;flex-wrap:wrap}
 .about-button{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;background:#9d5d2c;color:#fff1dd;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;transition:transform .25s,background .25s,border-color .25s;border:1px solid transparent}
@@ -27,7 +27,7 @@
 .about-intro__statement p{font:400 clamp(1.5rem,2.7vw,2.25rem)/1.28 var(--font-display);color:#412818;margin:0}
 .about-intro__statement figcaption{display:block;color:#8a5e38;font-size:9px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;margin-top:25px}
 .about-intro__copy{max-width:560px}
-.about-intro h2,.about-mv h2,.about-directors h2,.about-place h2,.about-values h2,.about-craft h2,.about-closing h2{font-size:clamp(2.6rem,4.2vw,4.35rem)}
+.about-intro h2,.about-mv h2,.about-place h2,.about-values h2,.about-craft h2,.about-closing h2{font-size:clamp(2.6rem,4.2vw,4.35rem)}
 .about-intro__copy>p,.about-place__copy>p{color:#66482f;line-height:1.9;margin-top:19px}
 .about-intro__metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px;padding-top:26px;border-top:1px solid rgba(138,94,56,.25)}
 .about-intro__metrics dt{font-size:10px;text-transform:uppercase;letter-spacing:1.8px;color:#8a5e38;font-weight:700;margin-bottom:4px}
@@ -52,19 +52,6 @@
 .about-mv__pillars li svg{color:#d39c60;flex-shrink:0}
 
 /* Board of Directors / Leadership */
-.about-directors{background:#f1e4d1;padding:125px 0;border-top:1px solid #e2cbaf;border-bottom:1px solid #e2cbaf}
-.about-directors__head{display:grid;grid-template-columns:1fr .7fr;gap:65px;align-items:end;margin-bottom:56px}
-.about-directors__head>p{font:1.08rem/1.8 var(--font-elegant);color:#725137;margin-bottom:6px}
-.about-directors__grid{display:grid;grid-template-columns:1fr 1fr;gap:36px}
-.about-director-card{background:#fffdf9;border:1px solid #dcc6ab;padding:46px 42px;position:relative;box-shadow:0 4px 20px rgba(42,24,13,.05);transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;border-radius:4px;display:flex;flex-direction:column}
-.about-director-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(42,24,13,.08);border-color:#b87d3c}
-.about-director-card__header{display:flex;gap:20px;align-items:flex-start;margin-bottom:22px}
-.about-director-card__monogram{width:56px;height:56px;border-radius:50%;background:#2b180d;color:#eed5b7;font:500 1.25rem var(--font-display);letter-spacing:1px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:2px solid #b87d3c}
-.about-director-card__role{display:inline-block;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#a5672e;margin-bottom:4px}
-.about-director-card h3{font:400 1.8rem/1.1 var(--font-display);color:#2a180d;margin-bottom:6px}
-.about-director-card__focus{font-size:.88rem;color:#875c38;font-style:italic;line-height:1.4}
-.about-director-card__bio{font-size:.95rem;line-height:1.85;color:#5a3f2b;margin-bottom:28px;flex-grow:1}
-.about-director-card__footer{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #ecd8c2;padding-top:16px;font-size:9px;letter-spacing:1.6px;text-transform:uppercase;color:#9c6c44;font-weight:600}
 
 /* Our Place */
 .about-place{background:#eaddca;padding:110px 0}
@@ -131,8 +118,8 @@
   .about-hero__foot{position:relative}
   .about-intro__grid,.about-place__grid,.about-craft__grid{grid-template-columns:1fr;gap:55px}
   .about-intro__copy{max-width:650px}
-  .about-mv__header,.about-directors__head,.about-values__head{grid-template-columns:1fr;gap:20px}
-  .about-mv__grid,.about-directors__grid{grid-template-columns:1fr;gap:26px}
+  .about-mv__header,.about-values__head{grid-template-columns:1fr;gap:20px}
+  .about-mv__grid{grid-template-columns:1fr;gap:26px}
   .about-craft__steps{grid-template-columns:repeat(2,1fr);gap:20px}
   .about-values__grid{grid-template-columns:1fr 1fr}
   .about-place__visual{max-width:650px;width:100%}
@@ -145,11 +132,10 @@
   .about-hero h1{font-size:3.55rem}
   .about-hero__foot{padding:0 20px;font-size:8px}
   .about-hero__foot span:last-child{display:none}
-  .about-intro,.about-mv,.about-directors,.about-values,.about-closing{padding:85px 0}
+  .about-intro,.about-mv,.about-values,.about-closing{padding:85px 0}
   .about-intro__statement{padding:33px 27px}
   .about-intro__metrics{grid-template-columns:1fr;gap:14px}
-  .about-mv__card,.about-director-card{padding:34px 26px}
-  .about-director-card__header{flex-direction:column;gap:14px}
+  .about-mv__card{padding:34px 26px}
   .about-place,.about-craft{padding:80px 0}
   .about-place__visual{height:370px}
   .about-place__card{width:52%;bottom:-10px;padding:18px}
@@ -173,7 +159,7 @@
   .about-hero h1+p{font-size:1rem;margin:21px 0 28px}
   .about-hero__foot{height:auto;min-height:48px;padding:12px 20px;line-height:1.45}
   .about-hero__foot span{max-width:100%}
-  .about-intro,.about-mv,.about-directors,.about-values,.about-closing{padding:70px 0}
+  .about-intro,.about-mv,.about-values,.about-closing{padding:70px 0}
   .about-place,.about-craft{padding:68px 0}
   .about-intro__statement{padding:28px 20px}
   .about-place__visual{height:315px}

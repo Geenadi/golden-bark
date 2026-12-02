@@ -1168,51 +1168,41 @@ textarea.form-control {
   transform: translate(1px, -0.5px) scale(1.05);
 }
 
+/* Hover label — same design as the Barkley assistant's label (ChatBot.css) */
 .whatsapp-tooltip {
   position: absolute;
-  right: 80px;
-  background: var(--dark-800);
-  color: var(--gold-400);
-  padding: 8px 16px;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 1px;
+  right: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%) translateX(4px);
   white-space: nowrap;
+  background: #fff;
+  color: #1f1a16;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 8px 12px;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(31, 26, 22, 0.16);
   opacity: 0;
-  visibility: hidden;
-  transition: all var(--transition-fast);
-  border: 1px solid var(--border-gold);
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
 }
 
-/* Tooltip Arrow pointing to the float bubble */
+/* Arrow pointing to the button */
 .whatsapp-tooltip::after {
   content: '';
   position: absolute;
   top: 50%;
   left: 100%;
   transform: translateY(-50%);
-  border-width: 6px;
-  border-style: solid;
-  border-color: transparent transparent transparent var(--dark-800);
+  border: 6px solid transparent;
+  border-left-color: #fff;
 }
 
-.whatsapp-tooltip::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 100%;
-  transform: translateY(-50%);
-  border-width: 7px;
-  border-style: solid;
-  border-color: transparent transparent transparent var(--border-gold);
-  z-index: -1;
-}
-
-.whatsapp-float:hover .whatsapp-tooltip {
+.whatsapp-float:hover .whatsapp-tooltip,
+.whatsapp-float:focus-visible .whatsapp-tooltip {
   opacity: 1;
-  visibility: visible;
-  right: 75px;
+  transform: translateY(-50%);
 }
 
 @keyframes whatsapp-pulse {

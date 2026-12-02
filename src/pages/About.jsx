@@ -69,23 +69,6 @@ const visionMission = [
   },
 ];
 
-const directors = [
-  {
-    initials: 'KD',
-    name: 'Kavith Dahanayake',
-    role: 'Director',
-    focus: 'Sourcing Operations, Estate Relations & Export Supply Chain',
-    bio: 'Working closely with grower families and master cinnamon peelers across the Galle district, Kavith oversees estate selection, traditional processing standards, and export readiness—safeguarding authenticity and consistency from harvest to port.',
-  },
-  {
-    initials: 'GD',
-    name: 'Geenadi Dahanayake',
-    role: 'Director',
-    focus: 'Strategy, Brand Stewardship & Global Partnerships',
-    bio: 'Committed to bringing Sri Lanka’s finest botanical heritage to discerning international markets, Geenadi leads Golden Bark’s strategic vision, quality governance, and long-term buyer relationships—ensuring every export reflects the honesty and elegance of its origin.',
-  },
-];
-
 const values = [
   {
     Icon: Award,
@@ -293,51 +276,6 @@ export default function About() {
                     </li>
                   ))}
                 </ul>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ---- Leadership / Board of Directors ---- */}
-      <section className="section about-directors" aria-labelledby="directors-heading">
-        <div className="container">
-          <div className="about-directors__head reveal">
-            <div>
-              <div className="about-eyebrow about-eyebrow--dark">
-                <Users size={14} aria-hidden="true" /> Leadership
-              </div>
-              <h2 id="directors-heading">
-                Stewardship with a
-                <br />
-                <em>personal signature.</em>
-              </h2>
-            </div>
-            <p>
-              Golden Bark Exports Pvt Ltd is led hands-on by its directors,
-              uniting generational ties to Sri Lanka’s southern spice gardens
-              with responsive, international-grade export management.
-            </p>
-          </div>
-
-          <div className="about-directors__grid">
-            {directors.map((director) => (
-              <article className="about-director-card reveal" key={director.name}>
-                <div className="about-director-card__header">
-                  <div className="about-director-card__monogram" aria-hidden="true">
-                    {director.initials}
-                  </div>
-                  <div>
-                    <span className="about-director-card__role">{director.role}</span>
-                    <h3>{director.name}</h3>
-                    <p className="about-director-card__focus">{director.focus}</p>
-                  </div>
-                </div>
-                <p className="about-director-card__bio">{director.bio}</p>
-                <div className="about-director-card__footer">
-                  <span>Golden Bark Exports Pvt Ltd</span>
-                  <span>Board of Directors</span>
-                </div>
               </article>
             ))}
           </div>
